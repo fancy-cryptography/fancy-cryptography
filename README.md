@@ -158,6 +158,11 @@ of schemes that still need to be upgraded to post-quantum cryptography.
   
 ## Proofs of Concept / Growing / Niche
 
+* **Blockle shielded transactions.**  
+  ML-DSA-44 (FIPS 204) signatures, ML-KEM-768 encrypted note delivery, Rescue-Prime note commitments, STARK spend proofs (Winterfell), Blake2b-256 with 16-byte domain separation.  
+  Reading: [consensus spec](https://github.com/Blocklechain/blockle/blob/main/chain/SPEC.md), [shielded pool](https://github.com/Blocklechain/blockle/tree/main/chain/crates/zk), [why lattice keys forbid BIP-32 derivation](https://github.com/Blocklechain/blockle/blob/main/chain/crates/core/src/keys.rs).  
+  Fully PQ 😊. No elliptic curve anywhere in consensus — the chain's whole crypto dependency set is FIPS 204, FIPS 203, Blake2b, SHA-256 and Winterfell. Addresses are `blake2b_256("BlklAddr", mldsa_pubkey)` rather than curve points, which is also why there is no xpub and no watch-only derivation: `pubkey(a + b) == pubkey(a) + pubkey(b)` has no lattice analogue. STARK soundness rests on Fiat–Shamir in the QROM, with the usual caveats. Small but live on mainnet.
+
 * **Bitcoin PIPEs v2**  
   Witness encryption to enable Covenants and ZKPs from signatures  
   Reading: [Paper](https://eprint.iacr.org/2026/186)  
